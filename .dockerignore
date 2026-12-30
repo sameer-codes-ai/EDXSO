@@ -1,6 +1,9 @@
 .env
+.env.*
 .git
 .venv
 evidence
+docs
+.github
 __pycache__
 .pytest_cache
