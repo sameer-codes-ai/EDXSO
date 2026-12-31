@@ -1,0 +1,33 @@
+{
+  "runtime_role": {
+    "name": "studio_runtime",
+    "superuser": false,
+    "create_database": false,
+    "create_role": false,
+    "bypass_rls": false,
+    "create_in_public": false
+  },
+  "effective_grants": {
+    "users": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": true,
+      "DELETE": false,
+      "TRUNCATE": false
+    },
+    "jobs": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": true,
+      "DELETE": false,
+      "TRUNCATE": false
+    },
+    "credit_transactions": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": true,
+      "DELETE": false,
+      "TRUNCATE": false
+    }
+  }
+}

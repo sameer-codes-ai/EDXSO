@@ -1,0 +1,7 @@
+{
+  "public_openapi": 200,
+  "unauthenticated_credits_burst": {
+    "401": 25
+  },
+  "requests_per_burst": 25
+}

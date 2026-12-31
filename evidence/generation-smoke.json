@@ -1,0 +1,24 @@
+{
+  "job_id": "f93fa641-7374-4039-a60e-84a3561859a4",
+  "accepted_ms": 37.0,
+  "settled_seconds": 63.4,
+  "other_account_access": 404,
+  "idempotency_replay": "same job",
+  "before": {
+    "balance": 100,
+    "reserved": 0,
+    "available": 100
+  },
+  "reserved": {
+    "balance": 100,
+    "reserved": 10,
+    "available": 90
+  },
+  "after": {
+    "balance": 90,
+    "reserved": 0,
+    "available": 90
+  },
+  "final_status": "succeeded",
+  "attempts": 1
+}

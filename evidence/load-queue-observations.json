@@ -1,0 +1,36 @@
+{
+  "docker": {
+    "os": "linux",
+    "architecture": "x86_64",
+    "cpus": 12,
+    "memory_bytes": 8162914304
+  },
+  "docker_engine_version": "29.10.2",
+  "generation_seconds": "60",
+  "synthetic_batch_final_state": [
+    {
+      "status": "succeeded",
+      "ledger": "charged",
+      "jobs": 50,
+      "first_job": "2026-12-30 11:15:23.921925+00:00",
+      "last_transition": "2026-12-30 11:22:32.811436+00:00"
+    }
+  ],
+  "prometheus_samples_during_exercise": {
+    "studio_queue_depth": {
+      "peak": 42.0,
+      "last": 0.0,
+      "samples": 37
+    },
+    "studio_oldest_pending_seconds": {
+      "peak": 365.611095,
+      "last": 0.0,
+      "samples": 37
+    },
+    "studio_worker_up": {
+      "peak": 1.0,
+      "last": 1.0,
+      "samples": 37
+    }
+  }
+}

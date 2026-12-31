@@ -1,0 +1,7 @@
+{
+  "scenario": "Probe pointed at an isolated frontend fixture containing a loopback API base",
+  "alert": "GenerationRouteUnavailable",
+  "state": "firing",
+  "observed_after_seconds": 79.7,
+  "active_at": "2026-12-30T11:17:31.249923532Z"
+}

@@ -128,6 +128,24 @@ services:
       - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
 
+  sync-baseline:
+    profiles: ["load"]
+    image: edxso-adstudio-api:${APP_TAG:-local}
+    pull_policy: never
+    command: ["uvicorn", "tests.sync_baseline:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      GENERATION_SECONDS: ${GENERATION_SECONDS:-30}
+
+  k6:
+    profiles: ["load"]
+    image: grafana/k6:0.57.0@sha256:70af91f86cd8e142e0544a4edaf79835a80033f71974b92edd5ac36fd4442a7b
+    volumes:
+      - ./tests:/scripts:ro
+      - ./evidence:/evidence
+    environment:
+      API_URL: http://api:8000
+      BASELINE_URL: http://sync-baseline:8000
+
 volumes:
   postgres_data:
   redis_data:

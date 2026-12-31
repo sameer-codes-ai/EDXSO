@@ -1,0 +1,15 @@
+{
+  "public_openapi": 404,
+  "unauthenticated_credits_burst": {
+    "401": 14,
+    "429": 11
+  },
+  "requests_per_burst": 25,
+  "demo_without_confirmation": 403,
+  "demo_after_confirmation": 200,
+  "demo_burst_without_confirmation": {
+    "403": 2,
+    "429": 23
+  },
+  "public_metrics": 404
+}

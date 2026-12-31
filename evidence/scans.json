@@ -1,0 +1,69 @@
+{
+  "working_tree_secret_audit": {
+    "files_scanned": 45,
+    "exit_code": 0,
+    "status": "passed"
+  },
+  "git_history_secret_audit": {
+    "exit_code": 0,
+    "status": "passed"
+  },
+  "image_scan": {
+    "exit_code": 0,
+    "by_severity": {
+      "HIGH": 53,
+      "LOW": 71,
+      "MEDIUM": 87,
+      "UNKNOWN": 38
+    },
+    "fixable_high_critical": []
+  },
+  "initial_dependency_audit": {
+    "exit_code": 1,
+    "packages": 78,
+    "findings": [
+      {
+        "package": "pip",
+        "version": "25.0.1",
+        "ids": [
+          "PYSEC-2026-1795",
+          "PYSEC-2026-1796",
+          "PYSEC-2026-2875",
+          "PYSEC-2026-2876",
+          "PYSEC-2026-196",
+          "PYSEC-2026-1795",
+          "PYSEC-2026-1796",
+          "PYSEC-2026-196",
+          "PYSEC-2026-2875",
+          "PYSEC-2026-2876",
+          "PYSEC-2026-3721",
+          "PYSEC-2026-3721"
+        ]
+      }
+    ]
+  },
+  "builder_dependency_audit": {
+    "exit_code": 0,
+    "packages": 78,
+    "pip_version": "26.3.1",
+    "findings": []
+  },
+  "pre_cleanup_image_scan": {
+    "exit_code": 0,
+    "by_severity": {
+      "HIGH": 54,
+      "LOW": 72,
+      "MEDIUM": 88,
+      "UNKNOWN": 38
+    },
+    "fixable_high_critical": [
+      "CVE-2025-47273"
+    ]
+  },
+  "dependency_audit": {
+    "exit_code": 0,
+    "packages": 54,
+    "findings": [],
+    "runtime_pip_present": false
+  }
+}
