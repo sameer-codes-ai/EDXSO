@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ad Studio · EDXSO</title>
+  <link rel="stylesheet" href="/studio.css">
+  <script src="/studio.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Ad Studio home"><span class="mark" aria-hidden="true">▶</span>Ad Studio</a>
+    <div id="session" class="session" hidden><span id="account-label"></span><button type="button" class="quiet" id="logout">Sign out</button></div>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">EDXSO</p>
+      <h1>Video Ad Studio</h1>
+      <p>Describe a product ad and track its generation in the background.</p>
+    </section>
+    <div class="layout">
+      <section id="sign-in" class="panel">
+        <h2>Sign in</h2>
+        <form id="account-form">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="username" required>
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" minlength="8" required>
+          <div class="actions">
+            <button type="submit" value="login">Sign in</button>
+            <button type="submit" value="register" class="quiet">Create account</button>
+          </div>
+          <p id="auth-status" class="feedback" role="status"></p>
+        </form>
+      </section>
+      <section id="workspace" class="panel" hidden>
+        <h2>New generation</h2>
+        <form id="generation-form">
+          <label for="description">Ad description</label>
+          <textarea id="description" rows="5" minlength="3" maxlength="1000" required placeholder="A ceramic mug turning in soft morning light"></textarea>
+          <div class="actions"><button type="submit">Generate video</button></div>
+          <p id="job-status" class="feedback" role="status"></p>
+        </form>
+      </section>
+      <aside>
+        <section id="credits" class="panel balance" hidden>
+          <h2>Credits</h2>
+          <dl><div><dt>Available</dt><dd id="available">—</dd></div><div><dt>Reserved</dt><dd id="reserved">—</dd></div></dl>
+        </section>
+        <section class="panel examples">
+          <h2>Example prompts</h2>
+          <p>Confirm to view the demo catalog.</p>
+          <button id="show-examples" class="quiet" type="button">Show examples</button>
+          <ul id="example-list" aria-live="polite"></ul>
+          <p id="demo-status" class="feedback" role="status"></p>
+        </section>
+      </aside>
+    </div>
+    <p class="footnote">Generation is simulated. Credits have no monetary value.</p>
+  </main>
+</body>
+</html>

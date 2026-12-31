@@ -1,0 +1,53 @@
+groups:
+  - name: studio-operations
+    rules:
+      - alert: GenerationRouteUnavailable
+        expr: (studio_generation_route_up == 0) or absent(studio_generation_route_up)
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: Generation cannot be reached through the published frontend configuration.
+          action: Check the edge and apiBase configuration, then verify API readiness and roll back the last release if needed.
+      - alert: ApiServerErrors
+        expr: sum(rate(studio_http_requests_total{status=~"5.."}[2m])) / clamp_min(sum(rate(studio_http_requests_total[2m])), 0.01) > 0.05
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: More than five percent of API responses are server errors.
+          action: Look up failed request IDs and check the PostgreSQL and Redis health panels.
+      - alert: QueueAgeHigh
+        expr: studio_oldest_pending_seconds > 120
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: A pending job has waited more than two minutes.
+          action: Check worker health and dispatcher logs, then restore worker capacity if needed.
+      - alert: GenerationWorkerUnavailable
+        expr: (studio_worker_up == 0) or absent(studio_worker_up)
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: The dispatcher has received no recent Celery worker heartbeat.
+          action: Inspect worker, dispatcher, and Redis and verify that jobs resume after recovery.
+  - name: studio-security
+    rules:
+      - alert: RepeatedLoginRejections
+        expr: sum(increase(studio_http_requests_total{route="/api/login",status="401"}[2m])) > 15
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: More than 15 login attempts were rejected in two minutes.
+          action: Review edge access logs and check for automated attempts or a login deployment fault.
+      - alert: AbnormalApiVolume
+        expr: sum(rate(studio_http_requests_total{route=~"/api/.*"}[1m])) > 30
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: API request volume exceeds 30 requests per second for one minute.
+          action: Compare edge and API traffic with the known test schedule and review rate-limited requests.

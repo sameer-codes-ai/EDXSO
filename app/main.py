@@ -12,6 +12,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from app.credits import IdempotencyConflict, InsufficientCredits, reserve_job
 from app.database import Base, engine, get_db
+from app.demo import router as demo_router
 from app.models import Job, User
 from app.schemas import GenerateRequest, JobResponse, RegisterRequest
 from app.settings import GENERATION_COST
@@ -26,7 +27,8 @@ from app.auth import (
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    Base.metadata.create_all(bind=engine)
+    if engine.dialect.name == "sqlite":
+        Base.metadata.create_all(bind=engine)
     with engine.connect() as connection:
         connection.execute(text("SELECT id FROM users LIMIT 0"))
     yield
@@ -37,6 +39,7 @@ app= FastAPI(
     lifespan=lifespan
 )
 instrument(app)
+app.include_router(demo_router)
 
 @app.get("/")
 

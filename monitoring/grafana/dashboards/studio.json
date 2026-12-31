@@ -12,6 +12,53 @@
   },
   "panels": [
     {
+      "id": 1,
+      "type": "stat",
+      "title": "Generation route",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "studio-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "studio_generation_route_up",
+          "refId": "A",
+          "legendFormat": "__auto"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Down",
+                  "color": "red"
+                },
+                "1": {
+                  "text": "Up",
+                  "color": "green"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none"
+      }
+    },
+    {
       "id": 2,
       "type": "stat",
       "title": "Celery worker",
@@ -20,7 +67,7 @@
         "uid": "studio-prometheus"
       },
       "gridPos": {
-        "x": 0,
+        "x": 8,
         "y": 0,
         "w": 8,
         "h": 7
@@ -67,7 +114,7 @@
         "uid": "studio-prometheus"
       },
       "gridPos": {
-        "x": 8,
+        "x": 16,
         "y": 0,
         "w": 8,
         "h": 7
@@ -99,8 +146,8 @@
         "uid": "studio-prometheus"
       },
       "gridPos": {
-        "x": 16,
-        "y": 0,
+        "x": 0,
+        "y": 7,
         "w": 8,
         "h": 7
       },
@@ -132,7 +179,7 @@
         "uid": "studio-prometheus"
       },
       "gridPos": {
-        "x": 0,
+        "x": 8,
         "y": 7,
         "w": 8,
         "h": 7
@@ -165,7 +212,7 @@
         "uid": "studio-prometheus"
       },
       "gridPos": {
-        "x": 8,
+        "x": 16,
         "y": 7,
         "w": 8,
         "h": 7
@@ -198,8 +245,8 @@
         "uid": "studio-prometheus"
       },
       "gridPos": {
-        "x": 16,
-        "y": 7,
+        "x": 0,
+        "y": 14,
         "w": 8,
         "h": 7
       },
@@ -231,7 +278,7 @@
         "uid": "studio-prometheus"
       },
       "gridPos": {
-        "x": 0,
+        "x": 8,
         "y": 14,
         "w": 8,
         "h": 7
@@ -264,7 +311,7 @@
         "uid": "studio-prometheus"
       },
       "gridPos": {
-        "x": 8,
+        "x": 16,
         "y": 14,
         "w": 8,
         "h": 7
